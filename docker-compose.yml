@@ -60,6 +60,11 @@ services:
       FORWARD_HEADERS_STRATEGY: framework
       # Documentation d'API fermée par défaut dans cette stack ; SPRINGDOC_ENABLED=true pour l'ouvrir.
       SPRINGDOC_ENABLED: ${SPRINGDOC_ENABLED:-false}
+      # Rédaction assistée des clauses (Groq). Vide = bouton IA grisé, le contrat
+      # standard et le PDF restent disponibles. La clé vient du .env, jamais de ce fichier.
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      # Adresse du site pour les notifications push (doit être l'URL HTTPS du portail).
+      PUSH_SUBJECT: ${PUSH_SUBJECT:-https://sav.tondomaine.com}
       # Les fichiers du portail (photos de sortie, pièces jointes des documents de
       # maintenance) sont sur le disque, jamais en base. Sans volume, ils partiraient
       # avec le conteneur : un rebuild effacerait les BL signés scannés.
@@ -68,7 +73,7 @@ services:
     volumes:
       - sav-files-data:/app/data
     ports:
-      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"   # ← modifié (127.0.0.1 ajouté)
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
     networks:
       - sav
 
@@ -82,7 +87,7 @@ services:
     depends_on:
       - backend
     ports:
-      - "127.0.0.1:${FRONTEND_PORT:-8081}:80"    # ← modifié (127.0.0.1 ajouté)
+      - "127.0.0.1:${FRONTEND_PORT:-8081}:80"
     networks:
       - sav
 
